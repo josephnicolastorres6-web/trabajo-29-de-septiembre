@@ -1,0 +1,340 @@
+```java
+import java.util.Scanner;
+
+public class Ejercicios21_40 {
+
+    public static void main(String[] args) {
+        // Llama aquí al ejercicio que quieras probar, ejemplo:
+        // ejercicio21();
+        // ejercicio22();
+    }
+
+    // 21. Calculadora con Switch
+    public static void ejercicio21() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese primer número: ");
+        double a = sc.nextDouble();
+        System.out.print("Ingrese segundo número: ");
+        double b = sc.nextDouble();
+        System.out.print("Ingrese operación (+, -, *, /): ");
+        char op = sc.next().charAt(0);
+
+        switch (op) {
+            case '+': System.out.println("Resultado: " + (a + b)); break;
+            case '-': System.out.println("Resultado: " + (a - b)); break;
+            case '*': System.out.println("Resultado: " + (a * b)); break;
+            case '/': System.out.println(b != 0 ? "Resultado: " + (a / b) : "Error: División por cero"); break;
+            default: System.out.println("Operación no válida");
+        }
+    }
+
+    // 22. Día de la Semana
+    public static void ejercicio22() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número (1-7): ");
+        int dia = sc.nextInt();
+        switch (dia) {
+            case 1: System.out.println("Lunes"); break;
+            case 2: System.out.println("Martes"); break;
+            case 3: System.out.println("Miércoles"); break;
+            case 4: System.out.println("Jueves"); break;
+            case 5: System.out.println("Viernes"); break;
+            case 6: System.out.println("Sábado"); break;
+            case 7: System.out.println("Domingo"); break;
+            default: System.out.println("Número inválido");
+        }
+    }
+
+    // 23. Estación del Año
+    public static void ejercicio23() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese mes (1-12): ");
+        int mes = sc.nextInt();
+        switch (mes) {
+            case 12: case 1: case 2: System.out.println("Invierno"); break;
+            case 3: case 4: case 5: System.out.println("Primavera"); break;
+            case 6: case 7: case 8: System.out.println("Verano"); break;
+            case 9: case 10: case 11: System.out.println("Otoño"); break;
+            default: System.out.println("Mes inválido");
+        }
+    }
+
+    // 24. Calculadora de Figuras
+    public static void ejercicio24() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Elija figura (1.Cuadrado, 2.Rectángulo, 3.Círculo): ");
+        int opcion = sc.nextInt();
+        switch (opcion) {
+            case 1:
+                System.out.print("Ingrese lado: ");
+                double lado = sc.nextDouble();
+                System.out.println("Área: " + (lado * lado) + ", Perímetro: " + (4 * lado));
+                break;
+            case 2:
+                System.out.print("Ingrese base: ");
+                double base = sc.nextDouble();
+                System.out.print("Ingrese altura: ");
+                double altura = sc.nextDouble();
+                System.out.println("Área: " + (base * altura) + ", Perímetro: " + (2 * (base + altura)));
+                break;
+            case 3:
+                System.out.print("Ingrese radio: ");
+                double radio = sc.nextDouble();
+                System.out.println("Área: " + (Math.PI * radio * radio) + ", Perímetro: " + (2 * Math.PI * radio));
+                break;
+            default:
+                System.out.println("Opción inválida");
+        }
+    }
+
+    // 25. Conversor de Unidades
+    public static void ejercicio25() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Elija conversión (1.Km a millas, 2.Millas a km): ");
+        int opcion = sc.nextInt();
+        System.out.print("Ingrese valor: ");
+        double val = sc.nextDouble();
+        switch (opcion) {
+            case 1: System.out.println(val + " km = " + (val * 0.621371) + " millas"); break;
+            case 2: System.out.println(val + " millas = " + (val / 0.621371) + " km"); break;
+            default: System.out.println("Opción inválida");
+        }
+    }
+
+    // 26. Sistema de Calificaciones
+    public static void ejercicio26() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese nota (0-100): ");
+        int nota = sc.nextInt();
+        switch (nota / 10) {
+            case 10: case 9: System.out.println("A"); break;
+            case 8: System.out.println("B"); break;
+            case 7: System.out.println("C"); break;
+            case 6: System.out.println("D"); break;
+            default: System.out.println("F");
+        }
+    }
+
+    // 27. Menú de Restaurante
+    public static void ejercicio27() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("1. Pizza\n2. Hamburguesa\n3. Ensalada");
+        System.out.print("Elija opción: ");
+        int op = sc.nextInt();
+        switch (op) {
+            case 1: System.out.println("Eligió Pizza"); break;
+            case 2: System.out.println("Eligió Hamburguesa"); break;
+            case 3: System.out.println("Eligió Ensalada"); break;
+            default: System.out.println("Opción inválida");
+        }
+    }
+
+    // 28. Calculadora de Salario
+    public static void ejercicio28() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese horas trabajadas: ");
+        int horas = sc.nextInt();
+        System.out.print("Tipo de empleado (1.Normal, 2.Extra): ");
+        int tipo = sc.nextInt();
+        double salario;
+        switch (tipo) {
+            case 1: salario = horas * 10; break;
+            case 2: salario = horas * 15; break;
+            default: salario = 0; System.out.println("Tipo inválido");
+        }
+        System.out.println("Salario: $" + salario);
+    }
+
+    // 29. Sistema de Descuentos
+    public static void ejercicio29() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Categoría (1.Estudiante, 2.Empleado, 3.Cliente Regular): ");
+        int cat = sc.nextInt();
+        System.out.print("Ingrese precio: ");
+        double precio = sc.nextDouble();
+        double total;
+        switch (cat) {
+            case 1: total = precio * 0.8; break;
+            case 2: total = precio * 0.9; break;
+            case 3: total = precio * 0.95; break;
+            default: total = precio;
+        }
+        System.out.println("Total con descuento: " + total);
+    }
+
+    // 30. Piedra, Papel o Tijera
+    public static void ejercicio30() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("1.Piedra 2.Papel 3.Tijera");
+        System.out.print("Elija opción: ");
+        int jugador = sc.nextInt();
+        int compu = (int)(Math.random() * 3) + 1;
+        switch (jugador - compu) {
+            case 0: System.out.println("Empate"); break;
+            case 1: case -2: System.out.println("Ganaste"); break;
+            default: System.out.println("Perdiste");
+        }
+    }
+
+    // 31. Calculadora de Impuestos
+    public static void ejercicio31() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese ingreso anual: ");
+        double ingreso = sc.nextDouble();
+        double impuesto;
+        switch ((int)(ingreso / 10000)) {
+            case 0: case 1: impuesto = ingreso * 0.05; break;
+            case 2: case 3: impuesto = ingreso * 0.1; break;
+            default: impuesto = ingreso * 0.2;
+        }
+        System.out.println("Impuesto: " + impuesto);
+    }
+
+    // 32. Sistema de Transporte
+    public static void ejercicio32() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Transporte (1.Bus, 2.Taxi, 3.Metro): ");
+        int t = sc.nextInt();
+        System.out.print("Distancia (km): ");
+        double d = sc.nextDouble();
+        double tarifa;
+        switch (t) {
+            case 1: tarifa = d * 1.0; break;
+            case 2: tarifa = d * 2.5; break;
+            case 3: tarifa = d * 1.5; break;
+            default: tarifa = 0;
+        }
+        System.out.println("Tarifa: $" + tarifa);
+    }
+
+    // 33. Conversor de Tiempo
+    public static void ejercicio33() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Elija conversión (1.Segundos a Minutos, 2.Minutos a Horas): ");
+        int op = sc.nextInt();
+        System.out.print("Ingrese valor: ");
+        double val = sc.nextDouble();
+        switch (op) {
+            case 1: System.out.println(val + " seg = " + (val / 60) + " min"); break;
+            case 2: System.out.println(val + " min = " + (val / 60) + " horas"); break;
+            default: System.out.println("Opción inválida");
+        }
+    }
+
+    // 34. Calculadora Científica Básica
+    public static void ejercicio34() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Elija operación (1.Raíz, 2.Potencia): ");
+        int op = sc.nextInt();
+        switch (op) {
+            case 1:
+                System.out.print("Ingrese número: ");
+                double num = sc.nextDouble();
+                System.out.println("Raíz cuadrada: " + Math.sqrt(num));
+                break;
+            case 2:
+                System.out.print("Base: ");
+                double base = sc.nextDouble();
+                System.out.print("Exponente: ");
+                double exp = sc.nextDouble();
+                System.out.println("Resultado: " + Math.pow(base, exp));
+                break;
+            default: System.out.println("Opción inválida");
+        }
+    }
+
+    // 35. Sistema de Nómina
+    public static void ejercicio35() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Tipo de contrato (1.Fijo, 2.Temporal): ");
+        int tipo = sc.nextInt();
+        System.out.print("Salario base: ");
+        double salario = sc.nextDouble();
+        switch (tipo) {
+            case 1: salario *= 1.1; break;
+            case 2: salario *= 1.05; break;
+            default: System.out.println("Tipo inválido");
+        }
+        System.out.println("Salario final: " + salario);
+    }
+
+    // 36. Clasificador de Triángulos
+    public static void ejercicio36() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese lados a, b, c: ");
+        int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+        switch ((a == b ? 1 : 0) + (b == c ? 1 : 0) + (a == c ? 1 : 0)) {
+            case 3: System.out.println("Equilátero"); break;
+            case 1: System.out.println("Isósceles"); break;
+            default: System.out.println("Escaleno");
+        }
+    }
+
+    // 37. Calculadora de Calorías
+    public static void ejercicio37() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Actividad (1.Correr, 2.Nadar, 3.Caminar): ");
+        int act = sc.nextInt();
+        System.out.print("Tiempo (min): ");
+        int t = sc.nextInt();
+        int calorias;
+        switch (act) {
+            case 1: calorias = t * 10; break;
+            case 2: calorias = t * 8; break;
+            case 3: calorias = t * 5; break;
+            default: calorias = 0;
+        }
+        System.out.println("Calorías quemadas: " + calorias);
+    }
+
+    // 38. Sistema de Puntos
+    public static void ejercicio38() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Categoría (1.Platino, 2.Oro, 3.Plata): ");
+        int cat = sc.nextInt();
+        System.out.print("Compras: ");
+        double compras = sc.nextDouble();
+        double puntos;
+        switch (cat) {
+            case 1: puntos = compras * 0.2; break;
+            case 2: puntos = compras * 0.15; break;
+            case 3: puntos = compras * 0.1; break;
+            default: puntos = 0;
+        }
+        System.out.println("Puntos acumulados: " + puntos);
+    }
+
+    // 39. Conversor de Bases
+    public static void ejercicio39() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese número decimal: ");
+        int num = sc.nextInt();
+        System.out.println("Binario: " + Integer.toBinaryString(num));
+        System.out.println("Hexadecimal: " + Integer.toHexString(num));
+    }
+
+    // 40. Simulador de Cajero Automático
+    public static void ejercicio40() {
+        Scanner sc = new Scanner(System.in);
+        double saldo = 1000;
+        System.out.println("1.Consultar 2.Depositar 3.Retirar");
+        int op = sc.nextInt();
+        switch (op) {
+            case 1: System.out.println("Saldo: $" + saldo); break;
+            case 2:
+                System.out.print("Ingrese depósito: ");
+                saldo += sc.nextDouble();
+                System.out.println("Saldo actualizado: $" + saldo);
+                break;
+            case 3:
+                System.out.print("Ingrese retiro: ");
+                double retiro = sc.nextDouble();
+                if (retiro <= saldo) saldo -= retiro;
+                else System.out.println("Fondos insuficientes");
+                System.out.println("Saldo actualizado: $" + saldo);
+                break;
+            default: System.out.println("Opción inválida");
+        }
+    }
+}
+```

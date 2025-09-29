@@ -1,0 +1,255 @@
+```java
+import java.util.*;
+
+public class Ejercicios61_80 {
+
+    public static void main(String[] args) {
+        // Llama aquí al ejercicio que quieras probar, ejemplo:
+        // ejercicio61();
+        // ejercicio62();
+    }
+
+    // 61. Suma de elementos de un array
+    public static void ejercicio61() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int suma = 0;
+        for (int n : arr) suma += n;
+        System.out.println("Suma: " + suma);
+    }
+
+    // 62. Elementos únicos en un array
+    public static void ejercicio62() {
+        int[] arr = {1, 2, 2, 3, 4, 4, 5};
+        System.out.print("Únicos: ");
+        for (int i = 0; i < arr.length; i++) {
+            boolean unico = true;
+            for (int j = 0; j < arr.length; j++) {
+                if (i != j && arr[i] == arr[j]) {
+                    unico = false;
+                    break;
+                }
+            }
+            if (unico) System.out.print(arr[i] + " ");
+        }
+    }
+
+    // 63. Rotación de array k posiciones
+    public static void ejercicio63() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int k = 2;
+        int n = arr.length;
+        int[] rotado = new int[n];
+        for (int i = 0; i < n; i++) {
+            rotado[(i + k) % n] = arr[i];
+        }
+        System.out.println("Rotado: " + Arrays.toString(rotado));
+    }
+
+    // 64. Unión e intersección de dos arrays
+    public static void ejercicio64() {
+        int[] a = {1, 2, 3, 4};
+        int[] b = {3, 4, 5, 6};
+        Set<Integer> union = new HashSet<>();
+        Set<Integer> inter = new HashSet<>();
+        for (int x : a) union.add(x);
+        for (int x : b) {
+            if (union.contains(x)) inter.add(x);
+            union.add(x);
+        }
+        System.out.println("Unión: " + union);
+        System.out.println("Intersección: " + inter);
+    }
+
+    // 65. Array invertido
+    public static void ejercicio65() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int[] invertido = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            invertido[i] = arr[arr.length - 1 - i];
+        }
+        System.out.println("Invertido: " + Arrays.toString(invertido));
+    }
+
+    // 66. Matriz transpuesta
+    public static void ejercicio66() {
+        int[][] matriz = {{1, 2}, {3, 4}, {5, 6}};
+        int filas = matriz.length, cols = matriz[0].length;
+        int[][] transpuesta = new int[cols][filas];
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < cols; j++) {
+                transpuesta[j][i] = matriz[i][j];
+            }
+        }
+        System.out.println("Transpuesta:");
+        for (int[] fila : transpuesta) System.out.println(Arrays.toString(fila));
+    }
+
+    // 67. Suma diagonal principal
+    public static void ejercicio67() {
+        int[][] matriz = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        int suma = 0;
+        for (int i = 0; i < matriz.length; i++) {
+            suma += matriz[i][i];
+        }
+        System.out.println("Suma diagonal: " + suma);
+    }
+
+    // 68. Buscar y reemplazar en array
+    public static void ejercicio68() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int buscar = 3, reemplazar = 9;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == buscar) arr[i] = reemplazar;
+        }
+        System.out.println("Resultado: " + Arrays.toString(arr));
+    }
+
+    // 69. Combinar dos arrays ordenados
+    public static void ejercicio69() {
+        int[] a = {1, 3, 5};
+        int[] b = {2, 4, 6};
+        int[] c = new int[a.length + b.length];
+        int i = 0, j = 0, k = 0;
+        while (i < a.length && j < b.length) {
+            if (a[i] < b[j]) c[k++] = a[i++];
+            else c[k++] = b[j++];
+        }
+        while (i < a.length) c[k++] = a[i++];
+        while (j < b.length) c[k++] = b[j++];
+        System.out.println("Combinado: " + Arrays.toString(c));
+    }
+
+    // 70. Elementos faltantes en secuencia
+    public static void ejercicio70() {
+        int[] arr = {1, 2, 4, 6};
+        int max = Arrays.stream(arr).max().getAsInt();
+        System.out.print("Faltantes: ");
+        for (int i = 1; i <= max; i++) {
+            boolean encontrado = false;
+            for (int x : arr) if (x == i) encontrado = true;
+            if (!encontrado) System.out.print(i + " ");
+        }
+    }
+
+    // 71. Subarray con suma máxima (Kadane)
+    public static void ejercicio71() {
+        int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        int max = arr[0], suma = 0;
+        for (int x : arr) {
+            suma = Math.max(x, suma + x);
+            max = Math.max(max, suma);
+        }
+        System.out.println("Suma máxima: " + max);
+    }
+
+    // 72. Pares que suman un valor
+    public static void ejercicio72() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int target = 6;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] + arr[j] == target) {
+                    System.out.println(arr[i] + " + " + arr[j] + " = " + target);
+                }
+            }
+        }
+    }
+
+    // 73. Ordenar array de objetos por propiedad
+    static class Persona {
+        String nombre;
+        int edad;
+        Persona(String n, int e) { nombre = n; edad = e; }
+    }
+    public static void ejercicio73() {
+        Persona[] personas = {
+            new Persona("Ana", 25),
+            new Persona("Luis", 30),
+            new Persona("Carlos", 20)
+        };
+        Arrays.sort(personas, Comparator.comparingInt(p -> p.edad));
+        for (Persona p : personas) {
+            System.out.println(p.nombre + " - " + p.edad);
+        }
+    }
+
+    // 74. Filtrar array por condición
+    public static void ejercicio74() {
+        int[] arr = {1, 5, 8, 12, 3};
+        System.out.print("Mayores a 5: ");
+        for (int x : arr) if (x > 5) System.out.print(x + " ");
+    }
+
+    // 75. Map de array (elevar al cuadrado)
+    public static void ejercicio75() {
+        int[] arr = {1, 2, 3, 4};
+        int[] cuadrados = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            cuadrados[i] = arr[i] * arr[i];
+        }
+        System.out.println("Cuadrados: " + Arrays.toString(cuadrados));
+    }
+
+    // 76. Reduce de array (suma total)
+    public static void ejercicio76() {
+        int[] arr = {1, 2, 3, 4, 5};
+        int suma = 0;
+        for (int n : arr) suma += n;
+        System.out.println("Reduce (suma): " + suma);
+    }
+
+    // 77. Matriz identidad
+    public static void ejercicio77() {
+        int n = 4;
+        int[][] identidad = new int[n][n];
+        for (int i = 0; i < n; i++) identidad[i][i] = 1;
+        for (int[] fila : identidad) System.out.println(Arrays.toString(fila));
+    }
+
+    // 78. Verificar simetría de matriz
+    public static void ejercicio78() {
+        int[][] matriz = {{1, 2, 3}, {2, 5, 6}, {3, 6, 9}};
+        boolean simetrica = true;
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[0].length; j++) {
+                if (matriz[i][j] != matriz[j][i]) simetrica = false;
+            }
+        }
+        System.out.println("¿Simétrica? " + simetrica);
+    }
+
+    // 79. Rotar matriz 90°
+    public static void ejercicio79() {
+        int[][] matriz = {{1, 2}, {3, 4}, {5, 6}};
+        int filas = matriz.length, cols = matriz[0].length;
+        int[][] rotada = new int[cols][filas];
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotada[j][filas - 1 - i] = matriz[i][j];
+            }
+        }
+        System.out.println("Rotada 90°:");
+        for (int[] fila : rotada) System.out.println(Arrays.toString(fila));
+    }
+
+    // 80. Camino en matriz (DFS simple)
+    public static void ejercicio80() {
+        int[][] matriz = {
+            {1, 0, 1},
+            {1, 1, 0},
+            {0, 1, 1}
+        };
+        boolean[][] visitado = new boolean[3][3];
+        dfs(matriz, visitado, 0, 0);
+    }
+    private static void dfs(int[][] m, boolean[][] vis, int i, int j) {
+        if (i < 0 || j < 0 || i >= m.length || j >= m[0].length || m[i][j] == 0 || vis[i][j]) return;
+        vis[i][j] = true;
+        System.out.println("Visita: (" + i + "," + j + ")");
+        dfs(m, vis, i + 1, j);
+        dfs(m, vis, i - 1, j);
+        dfs(m, vis, i, j + 1);
+        dfs(m, vis, i, j - 1);
+    }
+}
+```

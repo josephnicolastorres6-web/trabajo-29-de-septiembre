@@ -1,0 +1,226 @@
+```java
+import java.util.Scanner;
+
+public class Ejercicios1_20 {
+
+    public static void main(String[] args) {
+        // Llama aquí al ejercicio que quieras probar, ejemplo:
+        // ejercicio1();
+        // ejercicio2();
+    }
+
+    // 1. Calculadora Básica
+    public static void ejercicio1() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese primer número: ");
+        double a = sc.nextDouble();
+        System.out.print("Ingrese segundo número: ");
+        double b = sc.nextDouble();
+
+        System.out.println("Suma: " + (a + b));
+        System.out.println("Resta: " + (a - b));
+        System.out.println("Multiplicación: " + (a * b));
+        System.out.println("División: " + (b != 0 ? (a / b) : "No se puede dividir entre cero"));
+    }
+
+    // 2. Par o Impar
+    public static void ejercicio2() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        int num = sc.nextInt();
+        System.out.println((num % 2 == 0) ? "Par" : "Impar");
+    }
+
+    // 3. Mayor de Tres Números
+    public static void ejercicio3() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese tres números: ");
+        int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+        int mayor = (a > b) ? (a > c ? a : c) : (b > c ? b : c);
+        System.out.println("El mayor es: " + mayor);
+    }
+
+    // 4. Calculadora de Edad
+    public static void ejercicio4() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese su año de nacimiento: ");
+        int nacimiento = sc.nextInt();
+        int actual = java.time.Year.now().getValue();
+        System.out.println("Su edad es: " + (actual - nacimiento));
+    }
+
+    // 5. Conversor de Temperatura
+    public static void ejercicio5() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese temperatura en Celsius: ");
+        double c = sc.nextDouble();
+        double f = (c * 9 / 5) + 32;
+        System.out.println(c + "°C = " + f + "°F");
+    }
+
+    // 6. Calculadora de IMC
+    public static void ejercicio6() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese peso (kg): ");
+        double peso = sc.nextDouble();
+        System.out.print("Ingrese altura (m): ");
+        double altura = sc.nextDouble();
+        double imc = peso / (altura * altura);
+        System.out.println("Su IMC es: " + imc);
+    }
+
+    // 7. Validación de Contraseña
+    public static void ejercicio7() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese contraseña: ");
+        String pass = sc.nextLine();
+        System.out.println(pass.length() >= 8 ? "Contraseña válida" : "Debe tener al menos 8 caracteres");
+    }
+
+    // 8. Calculadora de Propina
+    public static void ejercicio8() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese el valor de la cuenta: ");
+        double cuenta = sc.nextDouble();
+        System.out.println("Propina 10%: " + (cuenta * 0.10));
+        System.out.println("Propina 15%: " + (cuenta * 0.15));
+        System.out.println("Propina 20%: " + (cuenta * 0.20));
+    }
+
+    // 9. Número Positivo/Negativo
+    public static void ejercicio9() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        int n = sc.nextInt();
+        String res = (n > 0) ? "Positivo" : (n < 0) ? "Negativo" : "Cero";
+        System.out.println("El número es " + res);
+    }
+
+    // 10. Año Bisiesto
+    public static void ejercicio10() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un año: ");
+        int anio = sc.nextInt();
+        boolean bisiesto = (anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0);
+        System.out.println(bisiesto ? "Es bisiesto" : "No es bisiesto");
+    }
+
+    // 11. Calculadora de Descuento
+    public static void ejercicio11() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese precio: ");
+        double precio = sc.nextDouble();
+        System.out.print("Ingrese descuento %: ");
+        double desc = sc.nextDouble();
+        double total = precio - (precio * desc / 100);
+        System.out.println("Total con descuento: " + total);
+    }
+
+    // 12. Contador de Dígitos
+    public static void ejercicio12() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        String num = sc.next();
+        System.out.println("Cantidad de dígitos: " + num.length());
+    }
+
+    // 13. Suma de Dígitos
+    public static void ejercicio13() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        int num = sc.nextInt();
+        int suma = 0;
+        while (num != 0) {
+            suma += num % 10;
+            num /= 10;
+        }
+        System.out.println("Suma de dígitos: " + suma);
+    }
+
+    // 14. Número Primo
+    public static void ejercicio14() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        int n = sc.nextInt();
+        boolean primo = n > 1;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                primo = false;
+                break;
+            }
+        }
+        System.out.println(primo ? "Es primo" : "No es primo");
+    }
+
+    // 15. Factorial
+    public static void ejercicio15() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese un número: ");
+        int n = sc.nextInt();
+        long fact = 1;
+        for (int i = 1; i <= n; i++) fact *= i;
+        System.out.println("Factorial: " + fact);
+    }
+
+    // 16. Secuencia Fibonacci
+    public static void ejercicio16() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese n: ");
+        int n = sc.nextInt();
+        int a = 0, b = 1;
+        System.out.print("Fibonacci: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(a + " ");
+            int temp = a + b;
+            a = b;
+            b = temp;
+        }
+        System.out.println();
+    }
+
+    // 17. MCD y MCM
+    public static void ejercicio17() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese dos números: ");
+        int a = sc.nextInt(), b = sc.nextInt();
+        int mcd = 1;
+        for (int i = 1; i <= Math.min(a, b); i++) {
+            if (a % i == 0 && b % i == 0) mcd = i;
+        }
+        int mcm = (a * b) / mcd;
+        System.out.println("MCD: " + mcd + " | MCM: " + mcm);
+    }
+
+    // 18. Calculadora de Velocidad
+    public static void ejercicio18() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese distancia (m): ");
+        double d = sc.nextDouble();
+        System.out.print("Ingrese tiempo (s): ");
+        double t = sc.nextDouble();
+        System.out.println("Velocidad: " + (d / t) + " m/s");
+    }
+
+    // 19. Conversor de Moneda
+    public static void ejercicio19() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese cantidad en USD: ");
+        double usd = sc.nextDouble();
+        double cop = usd * 4100; // Tasa aproximada
+        System.out.println(usd + " USD = " + cop + " COP");
+    }
+
+    // 20. Calculadora de Interés Simple
+    public static void ejercicio20() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Capital: ");
+        double c = sc.nextDouble();
+        System.out.print("Tasa (%): ");
+        double r = sc.nextDouble();
+        System.out.print("Tiempo (años): ");
+        double t = sc.nextDouble();
+        double interes = (c * r * t) / 100;
+        System.out.println("Interés simple: " + interes);
+    }
+}
+```

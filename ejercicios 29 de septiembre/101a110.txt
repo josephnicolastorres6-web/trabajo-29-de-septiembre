@@ -1,0 +1,64 @@
+public class EjerciciosTernario {
+    public static void main(String[] args) {
+
+        // 101. Máximo de Dos Números
+        int a = 10, b = 20;
+        int maximo = (a > b) ? a : b;
+        System.out.println("Máximo: " + maximo);
+
+        // 102. Par o Impar Ternario
+        int num = 7;
+        String resultado = (num % 2 == 0) ? "Par" : "Impar";
+        System.out.println(num + " es " + resultado);
+
+        // 103. Signo de Número
+        int n = -5;
+        String signo = (n > 0) ? "Positivo" : (n < 0) ? "Negativo" : "Cero";
+        System.out.println("El número " + n + " es " + signo);
+
+        // 104. Año Bisiesto Ternario
+        int anio = 2024;
+        String bisiesto = ((anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0)) ? "Bisiesto" : "No bisiesto";
+        System.out.println(anio + " es " + bisiesto);
+
+        // 105. Clasificación Edad
+        int edad = 25;
+        String clasificacion = (edad < 13) ? "Niño" :
+                              (edad < 18) ? "Adolescente" :
+                              (edad < 60) ? "Adulto" : "Adulto mayor";
+        System.out.println("Con " + edad + " años eres: " + clasificacion);
+
+        // 106. Nota a Letra
+        int nota = 85;
+        String letra = (nota >= 90) ? "A" :
+                       (nota >= 80) ? "B" :
+                       (nota >= 70) ? "C" :
+                       (nota >= 60) ? "D" : "F";
+        System.out.println("Nota " + nota + " equivale a: " + letra);
+
+        // 107. Día Laboral
+        String dia = "sábado";
+        String tipo = (dia.equalsIgnoreCase("lunes") || dia.equalsIgnoreCase("martes") ||
+                       dia.equalsIgnoreCase("miércoles") || dia.equalsIgnoreCase("jueves") ||
+                       dia.equalsIgnoreCase("viernes")) ? "Laboral" : "Fin de semana";
+        System.out.println(dia + " es " + tipo);
+
+        // 108. Descuento por Edad
+        int edad2 = 70;
+        double descuento = (edad2 >= 65) ? 0.15 :
+                           (edad2 <= 12) ? 0.10 : 0.0;
+        System.out.println("Edad " + edad2 + " años → Descuento del " + (descuento * 100) + "%");
+
+        // 109. Tipo de Triángulo
+        int x = 5, y = 5, z = 5;
+        String tipoTri = (x == y && y == z) ? "Equilátero" :
+                         (x == y || y == z || x == z) ? "Isósceles" : "Escaleno";
+        System.out.println("Triángulo con lados " + x + ", " + y + ", " + z + " es: " + tipoTri);
+
+        // 110. Estado de Agua
+        int temp = 50;
+        String estado = (temp <= 0) ? "Sólido" :
+                        (temp < 100) ? "Líquido" : "Gaseoso";
+        System.out.println("A " + temp + "°C el agua está en estado: " + estado);
+    }
+}
